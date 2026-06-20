@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Order Successful - FoodFactory</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	<link rel="stylesheet" th:href="@{/css/responsive.css}">
+	<link rel="stylesheet" th:href="@{/css/mobile-advanced.css}">
+	<link rel="stylesheet" th:href="@{/css/order-success.css}">
+</head>
+<body>
+	<!-- Confetti Elements -->
+	<div class="confetti" style="left: 10%; animation-delay: 0s; background: #ff6b35;"></div>
+	<div class="confetti" style="left: 20%; animation-delay: 0.5s; background: #2ec4b6;"></div>
+	<div class="confetti" style="left: 30%; animation-delay: 1s; background: #00c851;"></div>
+	<div class="confetti" style="left: 40%; animation-delay: 1.5s; background: #ff9f1c;"></div>
+	<div class="confetti" style="left: 50%; animation-delay: 2s; background: #ff6b35;"></div>
+	<div class="confetti" style="left: 60%; animation-delay: 0.3s; background: #2ec4b6;"></div>
+	<div class="confetti" style="left: 70%; animation-delay: 0.8s; background: #00c851;"></div>
+	<div class="confetti" style="left: 80%; animation-delay: 1.3s; background: #ff9f1c;"></div>
+	<div class="confetti" style="left: 90%; animation-delay: 1.8s; background: #ff6b35;"></div>
+
+	<!-- Back Button -->
+	<a href="/user/dashboard" class="back-btn">
+		<i class="fas fa-arrow-left"></i> Back to Dashboard
+	</a>
+
+	<!-- Success Card -->
+	<div class="success-card">
+		<div class="success-icon">
+			<i class="fas fa-check"></i>
+		</div>
+		
+		<h1 class="success-title">Order Placed Successfully! 🎉</h1>
+		<p class="success-subtitle">Thank you for your order. Your delicious food is on the way!</p>
+		
+		<div class="amount-box">
+			<p class="amount-label">Total Amount Paid</p>
+			<p class="amount-value" th:text="'₹' + ${orderTotal}">₹0</p>
+		</div>
+		
+		<a href="/user/dashboard" class="continue-btn">
+			Continue Shopping <i class="fas fa-arrow-right"></i>
+		</a>
+	</div>
+</body>
+
+</html>

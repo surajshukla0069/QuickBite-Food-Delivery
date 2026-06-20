@@ -1,0 +1,645 @@
+/*
+ * Login.css - Modern Glassmorphism Design
+ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #ff6b35;
+    --primary-dark: #e55a2b;
+    --secondary-color: #2ec4b6;
+    --accent-color: #ff9f1c;
+    --dark-bg: #0f0f1a;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-light: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --gradient-1: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 100%);
+    --gradient-2: linear-gradient(135deg, #2ec4b6 0%, #3de0d0 100%);
+    --gradient-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+	font-family: 'Poppins', sans-serif;
+	background: var(--gradient-bg);
+	min-height: 100vh;
+	overflow-x: hidden;
+}
+nav[class*="logged-in"] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+nav:not([class*="logged-in"]) {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff6b35, #ff9f1c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar-logo i {
+    -webkit-text-fill-color: #ff6b35;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+    flex: 1;
+    margin: 0 30px;
+    align-items: center;
+}
+
+nav a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+nav li:nth-child(5) a {
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b35, #ff9f1c);
+}
+
+
+.navbar-user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar-user-info {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-logout-btn {
+    background: rgba(255, 71, 87, 0.2);
+    color: #ff4757;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 71, 87, 0.3);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-logout-btn:hover {
+    background: rgba(255, 71, 87, 0.3);
+    border-color: rgba(255, 71, 87, 0.5);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+}
+
+.hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: linear-gradient(135deg, #ff6b35, #ff9f1c);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translateY(12px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translateY(-12px); }
+
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.98) 0%, rgba(22, 33, 62, 0.98) 100%);
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-direction: column;
+}
+
+.mobile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+    min-height: 44px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.mobile-menu a:hover {
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--primary);
+}
+
+.mobile-menu a i {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(46, 196, 182, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 159, 28, 0.1) 0%, transparent 40%);
+    z-index: 0;
+    animation: backgroundPulse 15s ease-in-out infinite;
+}
+
+@keyframes backgroundPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.LoginContainer {
+	display: flex;
+	justify-content: center;
+	align-items: stretch;
+	min-height: calc(100vh - 80px);
+	width: 100%;
+	padding: 40px 20px;
+	gap: 40px;
+	position: relative;
+	z-index: 1;
+}
+
+.admin, .user {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	max-width: 550px;
+	animation: slideIn 0.8s ease-out;
+}
+
+.admin {
+	animation-delay: 0.2s;
+}
+
+.user {
+	animation-delay: 0.4s;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content {
+	background: var(--card-bg);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border-radius: 24px;
+	border: 1px solid var(--glass-border);
+	box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+	padding: 50px 45px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	transition: all 0.4s ease;
+	position: relative;
+	overflow: hidden;
+}
+
+.content:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 35px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+/* Decorative gradient line */
+.content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-1);
+}
+
+.admin .content::before {
+    background: var(--gradient-1);
+}
+
+.user .content::before {
+    background: var(--gradient-2);
+}
+
+.content h2 {
+	font-size: 2rem;
+	margin: 0 0 30px 0;
+	font-weight: 700;
+	color: var(--text-light);
+	letter-spacing: 0.5px;
+}
+
+.content h2 span {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.admin .content h2 span {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.user .content h2 span {
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.content strong {
+	display: inline-block;
+	background: var(--gradient-1);
+	color: var(--text-light);
+	padding: 8px 20px;
+	border-radius: 50px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	margin-bottom: 20px;
+	box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+form {
+	width: 100%;
+	margin-top: 10px;
+}
+
+form b {
+	display: block;
+	font-size: 0.95rem;
+	font-weight: 500;
+	color: var(--text-muted);
+	margin-bottom: 10px;
+	letter-spacing: 0.3px;
+}
+
+input[type="email"],
+input[type="password"] {
+	width: 100%;
+	padding: 16px 20px;
+	padding-right: 50px;
+	margin-bottom: 25px;
+	background: rgba(255, 255, 255, 0.05);
+	border: 2px solid var(--glass-border);
+	border-radius: 12px;
+	font-size: 1rem;
+	font-family: 'Poppins', sans-serif;
+	color: var(--text-light);
+	transition: all 0.3s ease;
+	outline: none;
+}
+
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: var(--text-muted);
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+	border-color: var(--primary-color);
+	background: rgba(255, 107, 53, 0.05);
+	box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+}
+
+.user input[type="email"]:focus,
+.user input[type="password"]:focus {
+    border-color: var(--secondary-color);
+    background: rgba(46, 196, 182, 0.05);
+    box-shadow: 0 0 20px rgba(46, 196, 182, 0.2);
+}
+
+.password-wrapper {
+	position: relative;
+	width: 100%;
+	margin-bottom: 15px;
+}
+
+.password-wrapper input {
+    margin-bottom: 15px;
+}
+
+input[type="password"] {
+	background: rgba(255, 255, 255, 0.05);
+	border: 2px solid var(--glass-border);
+	border-radius: 12px;
+	color: var(--text-light);
+}
+
+.eye-btn {
+	position: absolute;
+	top: 50%;
+	right: 18px;
+	transform: translateY(-70%);
+	cursor: pointer;
+	color: var(--text-muted);
+	transition: color 0.3s ease;
+	font-size: 1.1rem;
+	background: transparent;
+	border: none;
+}
+
+.eye-btn:hover {
+    color: var(--primary-color);
+}
+
+.eye-btn i {
+	font-size: 1.15em;
+	transition: color 0.2s;
+}
+
+.loginButton {
+	width: 100%;
+	padding: 16px 30px;
+	background: var(--gradient-1);
+	color: var(--text-light);
+	border: none;
+	border-radius: 12px;
+	font-size: 1.1rem;
+	font-weight: 600;
+	font-family: 'Poppins', sans-serif;
+	cursor: pointer;
+	transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+	position: relative;
+	overflow: hidden;
+	margin-top: 10px;
+}
+
+.loginButton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.loginButton:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+}
+
+.loginButton:hover::before {
+    left: 100%;
+}
+
+.user .loginButton {
+    background: var(--gradient-2);
+    box-shadow: 0 10px 30px rgba(46, 196, 182, 0.3);
+}
+
+.user .loginButton:hover {
+    box-shadow: 0 15px 40px rgba(46, 196, 182, 0.4);
+}
+
+/* Error Message */
+small {
+    display: block;
+    color: #ff4757 !important;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: rgba(255, 71, 87, 0.1);
+    border-radius: 8px;
+    border-left: 3px solid #ff4757;
+}
+
+small:empty {
+    display: none;
+}
+
+p {
+	text-align: center;
+	margin-top: 25px;
+	color: var(--text-muted);
+	font-size: 0.95rem;
+}
+
+p a {
+	color: var(--secondary-color);
+	text-decoration: none;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	position: relative;
+}
+
+p a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+p a:hover {
+	color: #3de0d0;
+}
+
+p a:hover::after {
+    width: 100%;
+}
+
+/* Enhanced Login Form Interactions */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.login-container {
+    animation: fadeInScale 0.6s ease-out;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    transition: all 0.3s ease;
+    border: 1.5px solid var(--glass-border);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+    transform: translateY(-2px);
+}
+
+button[type="submit"] {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button[type="submit"]:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+button[type="submit"] {
+    z-index: 1;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+}
+
+button[type="submit"]:active {
+    transform: translateY(-1px);
+}
+
+.form-group {
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 1024px) {
+	.LoginContainer {
+		flex-direction: column;
+		align-items: center;
+		padding: 30px 20px;
+		gap: 30px;
+	}
+	
+	.admin, .user {
+		max-width: 500px;
+		width: 100%;
+	}
+}
+
+@media (max-width: 600px) {
+	.LoginContainer {
+		padding: 20px 15px;
+	}
+	
+	.content {
+		padding: 35px 25px;
+		border-radius: 20px;
+	}
+	
+	.content h2 {
+		font-size: 1.6rem;
+	}
+	
+	input[type="email"],
+	input[type="password"] {
+		padding: 14px 18px;
+		font-size: 0.95rem;
+	}
+	
+	.loginButton {
+		padding: 14px 25px;
+		font-size: 1rem;
+	}
+}

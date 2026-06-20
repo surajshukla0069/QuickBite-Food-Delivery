@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>QuickBite Food Delivery - Fast Food Ordering</title>
+	<link rel="icon" type="image/x-icon" href="./Images/logo.png">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	<link rel="stylesheet" th:href="@{/css/responsive.css}">
+	<link rel="stylesheet" th:href="@{/css/Home.css}">
+</head>
+
+<body>
+	<!-- Navbar for Logged-in Users -->
+	<nav th:if="${isLoggedIn}" class="navbar navbar-logged-in">
+		<div class="navbar-logo">
+			<i class="fas fa-utensils"></i>
+			<span>QuickBite</span>
+		</div>
+		<ul class="navbar-menu">
+			<li><a href="/user/home"><i class="fas fa-home"></i> Home</a></li>
+			<li><a href="/user/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+			<li><a href="/user/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a></li>
+			<li><a href="/user/about"><i class="fas fa-info-circle"></i> About</a></li>
+		</ul>
+		<div class="navbar-user-menu">
+			<span class="navbar-user-info">
+				<i class="fas fa-user-circle"></i> <span th:text="${name}">User</span>
+			</span>
+			<a href="/user/logout" class="navbar-logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+		</div>
+
+		<button class="hamburger" onclick="toggleMenu()">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<div class="mobile-menu" id="mobileMenu">
+			<a href="/user/home"><i class="fas fa-home"></i> Home</a>
+			<a href="/user/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+			<a href="/user/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a>
+			<a href="/user/about"><i class="fas fa-info-circle"></i> About</a>
+			<a href="/user/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+		</div>
+	</nav>
+
+	<nav th:unless="${isLoggedIn}" class="navbar">
+		<div class="navbar-logo">
+			<i class="fas fa-utensils"></i>
+			<span>FoodFactory</span>
+		</div>
+		<ul class="navbar-menu">
+			<li><a href="/home"><i class="fas fa-home"></i> Home</a></li>
+			<li><a href="/products"><i class="fas fa-utensils"></i> Products</a></li>
+			<li><a href="/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a></li>
+			<li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
+			<li><a href="/login"><i class="fas fa-sign-in-alt"></i> Log In</a></li>
+		</ul>
+
+		<!-- Hamburger Menu Button -->
+		<button class="hamburger" onclick="toggleMenu()">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<!-- Mobile Menu Overlay -->
+		<div class="mobile-menu" id="mobileMenu">
+			<a href="/home"><i class="fas fa-home"></i> Home</a>
+			<a href="/products"><i class="fas fa-utensils"></i> Products</a>
+			<a href="/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a>
+			<a href="/about"><i class="fas fa-info-circle"></i> About</a>
+			<a href="/login"><i class="fas fa-sign-in-alt"></i> Log In</a>
+		</div>
+	</nav>
+
+	<main class="page-shell">
+		<section class="hero">
+			<div class="hero-copy">
+				<div class="eyebrow">Pure Veg · Crafted Fresh</div>
+				<h1><span class="glow">FoodFactory</span> brings a modern take on soulful vegetarian food</h1>
+				<p class="lede">A bold menu of North Indian classics, wok-fresh Chinese and iconic paneer favorites—prepared with zero compromise on purity.</p>
+				<div class="hero-ctas">
+					<a href="/user/products" th:if="${isLoggedIn}" class="btn primary"><i class="fas fa-bowl-food"></i> Order now</a>
+					<a href="/products" th:unless="${isLoggedIn}" class="btn primary"><i class="fas fa-bowl-food"></i> Explore menu</a>
+					<a href="/about" class="btn ghost"><i class="fas fa-leaf"></i> Our story</a>
+				</div>
+				<div class="hero-metrics">
+					<div class="metric">
+						<span class="metric-value">150+</span>
+						<span class="metric-label">Veg dishes curated</span>
+					</div>
+					<div class="metric">
+						<span class="metric-value">18 min</span>
+						<span class="metric-label">Average prep time</span>
+					</div>
+					<div class="metric">
+						<span class="metric-value">4.9★</span>
+						<span class="metric-label">Loved by our guests</span>
+					</div>
+				</div>
+			</div>
+			<div class="hero-visual">
+				<div class="floating-card">
+					<div class="card-head">
+						<div class="pill soft">Fresh • Zero Onion-Garlic on request</div>
+						<div class="stamp">100% Veg</div>
+					</div>
+					<h3>Today’s cravings</h3>
+					<ul class="cravings">
+						<li><span class="dot green"></span> Smoked Paneer Tikka with mint chimichurri</li>
+						<li><span class="dot amber"></span> Chilli Garlic Noodles tossed to order</li>
+						<li><span class="dot teal"></span> Creamy Dal Makhani slow-simmered overnight</li>
+					</ul>
+					<div class="mini-grid">
+						<div class="chip"><i class="fas fa-truck"></i> Express delivery</div>
+						<div class="chip"><i class="fas fa-seedling"></i> Farm-fresh produce</div>
+					</div>
+				</div>
+				<div class="backdrop-blobs" aria-hidden="true"></div>
+			</div>
+		</section>
+
+		<section class="feature-stack">
+			<div class="section-head">
+				<h2>Why FoodFactory</h2>
+				<p>Designed like a boutique kitchen: bold flavors, clean ingredients, mindful prep.</p>
+			</div>
+			<div class="feature-grid">
+				<div class="feature-card">
+					<i class="fas fa-leaf"></i>
+					<h3>Pure veg ethos</h3>
+					<p>Dedicated vegetarian kitchen, separate prep lines, and Jain-friendly options.</p>
+				</div>
+				<div class="feature-card">
+					<i class="fas fa-fire"></i>
+					<h3>Live wok heat</h3>
+					<p>Stir-fried to order so every bite keeps that just-off-the-pan sizzle.</p>
+				</div>
+				<div class="feature-card">
+					<i class="fas fa-battery-full"></i>
+					<h3>High-energy meals</h3>
+					<p>Balanced plates with protein-rich paneer, dals, and greens.</p>
+				</div>
+				<div class="feature-card">
+					<i class="fas fa-heart"></i>
+					<h3>Crafted with care</h3>
+					<p>Signature marinades, slow ferments, and hand-ground spices.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="assurance">
+			<div class="assurance-card">
+				<i class="fas fa-shield-heart"></i>
+				<div>
+					<h4>Safe kitchens</h4>
+					<p>Daily sanitation, glove-only plating, temperature-controlled storage.</p>
+				</div>
+			</div>
+			<div class="assurance-card">
+				<i class="fas fa-recycle"></i>
+				<div>
+					<h4>Eco packaging</h4>
+					<p>Compostable boxes and cutlery; less plastic, more taste.</p>
+				</div>
+			</div>
+			<div class="assurance-card">
+				<i class="fas fa-clock"></i>
+				<div>
+					<h4>On-time promise</h4>
+					<p>Smart batching + heat seals to keep your food hot and intact.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="menu-preview">
+			<div class="section-head">
+				<h2>Chef-picked drops</h2>
+				<p>Small-batch specials that rotate every week.</p>
+			</div>
+			<div class="menu-grid">
+				<div class="menu-card">
+					<div class="tag">Tandoor</div>
+					<h3>Charred Paneer Platter</h3>
+					<p>Smoky tikka, hariyali spice rub, and a cool yogurt drizzle.</p>
+					<a href="/products" class="text-link">Add to order</a>
+				</div>
+				<div class="menu-card">
+					<div class="tag">Street Fav</div>
+					<h3>Bombay Chaat Stack</h3>
+					<p>Layered papdi, tangy chutneys, and house-made sev for crunch.</p>
+					<a href="/products" class="text-link">Add to order</a>
+				</div>
+				<div class="menu-card">
+					<div class="tag">Comfort</div>
+					<h3>Dal Makhani Bowl</h3>
+					<p>16-hour simmer, smoked butter finish, paired with soft phulkas.</p>
+					<a href="/products" class="text-link">Add to order</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="process">
+			<div class="section-head">
+				<h2>How we prep</h2>
+				<p>From sourcing to plating, every step is intentional.</p>
+			</div>
+			<div class="process-steps">
+				<div class="step">
+					<div class="step-icon"><i class="fas fa-seedling"></i></div>
+					<div>
+						<h4>Farm-first sourcing</h4>
+						<p>Seasonal veggies arrive in chilled crates every morning.</p>
+					</div>
+				</div>
+				<div class="step">
+					<div class="step-icon"><i class="fas fa-blender"></i></div>
+					<div>
+						<h4>Signature prep</h4>
+						<p>House spice blends, live wok finishing, balanced oils.</p>
+					</div>
+				</div>
+				<div class="step">
+					<div class="step-icon"><i class="fas fa-box"></i></div>
+					<div>
+						<h4>Heat-lock packing</h4>
+						<p>Insulated, compostable packs that keep aromas intact.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<h4 class="footer-title">FoodFactory</h4>
+		<p>Your destination for modern, 100% vegetarian food.</p>
+		<p>© 2025 FoodFactory. All rights reserved.</p>
+	</footer>
+
+	<script th:src="@{/JavaScript/home.js}"></script>
+</body>
+
+</html>

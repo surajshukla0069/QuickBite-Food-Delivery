@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FoodFactory</title>
+    <link rel="icon" type="image/x-icon" href="./Images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}" />
+    <link rel="stylesheet" th:href="@{/css/about.css}" />
+</head>
+<body>
+    <!-- Navbar for Logged-in Users (matches Home) -->
+    <nav th:if="${isLoggedIn}" class="navbar navbar-logged-in">
+		<div class="navbar-logo">
+			<i class="fas fa-utensils"></i>
+			<span>FoodFactory</span>
+		</div>
+		<ul class="navbar-menu">
+			<li><a href="/user/home"><i class="fas fa-home"></i> Home</a></li>
+			<li><a href="/user/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+			<li><a href="/user/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a></li>
+			<li><a href="/user/about"><i class="fas fa-info-circle"></i> About</a></li>
+		</ul>
+		<div class="navbar-user-menu">
+			<span class="navbar-user-info">
+				<i class="fas fa-user-circle"></i> <span th:text="${name}">User</span>
+			</span>
+			<a href="/user/logout" class="navbar-logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+		</div>
+
+        <button class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="/user/home"><i class="fas fa-home"></i> Home</a>
+            <a href="/user/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="/user/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a>
+            <a href="/user/about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="/user/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<!-- Mobile Menu Overlay -->
+		<div class="mobile-menu" id="mobileMenu">
+			<a href="/home"><i class="fas fa-home"></i> Home</a>
+			<a href="/products"><i class="fas fa-utensils"></i> Products</a>
+			<a href="/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a>
+			<a href="/about"><i class="fas fa-info-circle"></i> About</a>
+			<a href="/login"><i class="fas fa-sign-in-alt"></i> Log In</a>
+		</div>
+	</nav>
+    <nav th:unless="${isLoggedIn}" class="navbar">
+		<div class="navbar-logo">
+			<i class="fas fa-utensils"></i>
+			<span>FoodFactory</span>
+		</div>
+		<ul class="navbar-menu">
+			<li><a href="/home"><i class="fas fa-home"></i> Home</a></li>
+			<li><a href="/products"><i class="fas fa-utensils"></i> Products</a></li>
+			<li><a href="/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a></li>
+			<li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
+			<li><a href="/login"><i class="fas fa-sign-in-alt"></i> Log In</a></li>
+		</ul>
+
+		<!-- Hamburger Menu Button -->
+		<button class="hamburger" onclick="toggleMenu()">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<!-- Mobile Menu Overlay -->
+		<div class="mobile-menu" id="mobileMenu">
+			<a href="/home"><i class="fas fa-home"></i> Home</a>
+			<a href="/products"><i class="fas fa-utensils"></i> Products</a>
+			<a href="/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a>
+			<a href="/about"><i class="fas fa-info-circle"></i> About</a>
+			<a href="/login"><i class="fas fa-sign-in-alt"></i> Log In</a>
+		</div>
+	</nav>
+    
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <h1>About FoodFactory</h1>
+        <p>🌿 Your Destination for 100% Pure Vegetarian Delights!</p>
+    </div>
+    
+    <div class="about-container">
+        <!-- Mission & Vision -->
+        <div class="cards-grid">
+            <div class="info-card">
+                <i class="fas fa-bullseye"></i>
+                <h2>Our Mission</h2>
+                <p>To provide delicious, healthy, and 100% vegetarian food options that delight our customers while promoting sustainable and ethical eating practices.</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-eye"></i>
+                <h2>Our Vision</h2>
+                <p>To become the leading vegetarian food destination, setting standards for quality, taste, and customer satisfaction in the food industry.</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-heart"></i>
+                <h2>Our Values</h2>
+                <p>Quality ingredients, authentic recipes, customer satisfaction, and commitment to vegetarian excellence drive everything we do.</p>
+            </div>
+        </div>
+        
+        <!-- Core Values -->
+        <div class="values-section">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <i class="fas fa-leaf"></i>
+                    <h3>100% Veg</h3>
+                    <p>Pure vegetarian menu crafted with care</p>
+                </div>
+                
+                <div class="value-item">
+                    <i class="fas fa-award"></i>
+                    <h3>Quality</h3>
+                    <p>Fresh ingredients, authentic taste</p>
+                </div>
+                
+                <div class="value-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>Fast Service</h3>
+                    <p>Quick delivery, hot & fresh meals</p>
+                </div>
+                
+                <div class="value-item">
+                    <i class="fas fa-smile"></i>
+                    <h3>Customer First</h3>
+                    <p>Your satisfaction is our priority</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Testimonials Section -->
+        <div class="testimonials-section">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Real reviews from our food lovers</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Best biryani I've had in years! The flavors are authentic and the quality is unmatched. FoodFactory is my go-to now."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <h4>Rajesh Kumar</h4>
+                            <p>Biryani Lover</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Fast delivery and amazing taste! I ordered paneer tikka and it was cooked to perfection. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The Chinese dishes are incredible! So much flavor and freshness. My family orders from FoodFactory every weekend."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Amit Patel</h4>
+                            <p>Family Orders</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Vegetarian options are fantastic! Never thought I'd find such healthy yet tasty veg dishes. Keep it up!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <h4>Sneha Gupta</h4>
+                            <p>Veg Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Customer service is top-notch! They addressed my concerns immediately. That's what I call real customer care."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">V</div>
+                        <div class="author-info">
+                            <h4>Vikram Singh</h4>
+                            <p>Satisfied Client</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Quality is consistent every single time. No compromise on taste or freshness. FoodFactory has my loyalty!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>Meera Desai</h4>
+                            <p>Loyal Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Information -->
+        <div class="values-section">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Visit Us</h3>
+                        <p>95/5, 1st Floor, Naini, Prayagraj, UP 211008</p>
+                    </div>
+                </div>
+                
+                <div class="contact-box">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Call Us</h3>
+                        <p>+91 9506620945<br>Mon-Sat: 10AM - 8PM</p>
+                    </div>
+                </div>
+                
+                <div class="contact-box">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3>Email Us</h3>
+                        <p>foodfactory@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <h4>FoodFactory</h4>
+        <p>Explore our wide range of vegetarian products designed to delight your taste buds.</p>
+        <p>© Copyright 2025 FoodFactory. All Rights Reserved.</p>
+    </div>
+
+    <script th:src="@{/JavaScript/home.js}"></script>
+</body>
+</html>

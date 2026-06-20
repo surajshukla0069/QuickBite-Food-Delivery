@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locate Us - FoodFactory</title>
+    <link rel="icon" type="image/x-icon" href="./Images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/responsive.css}" />
+    <link rel="stylesheet" th:href="@{/css/locate-us.css}" />
+</head>
+<body>
+    <!-- Navbar for Logged-in Users (matches Home) -->
+    <nav th:if="${isLoggedIn}" class="navbar navbar-logged-in">
+        <div class="navbar-logo">
+            <i class="fas fa-utensils"></i>
+            <span>FoodFactory</span>
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="/user/home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/user/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="/user/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a></li>
+            <li><a href="/user/about"><i class="fas fa-info-circle"></i> About</a></li>
+        </ul>
+        <div class="navbar-user-menu">
+            <span class="navbar-user-info">
+                <i class="fas fa-user-circle"></i> <span th:text="${name}">User</span>
+            </span>
+            <a href="/user/logout" class="navbar-logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+
+        <button class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="/user/home"><i class="fas fa-home"></i> Home</a>
+            <a href="/user/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="/user/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a>
+            <a href="/user/about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="/user/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <!-- Navbar for Guests (matches Home) -->
+    <nav th:unless="${isLoggedIn}" class="navbar">
+        <div class="navbar-logo">
+            <i class="fas fa-utensils"></i>
+            <span>FoodFactory</span>
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="/home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/products"><i class="fas fa-utensils"></i> Products</a></li>
+            <li><a href="/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a></li>
+            <li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="/login"><i class="fas fa-sign-in-alt"></i> Log In</a></li>
+        </ul>
+
+        <button class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="/home"><i class="fas fa-home"></i> Home</a>
+            <a href="/products"><i class="fas fa-utensils"></i> Products</a>
+            <a href="/location"><i class="fas fa-map-marker-alt"></i> Locate Us</a>
+            <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="/login"><i class="fas fa-sign-in-alt"></i> Log In</a>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <div class="location-hero">
+        <h1>Find Us Here</h1>
+        <p><i class="fas fa-wifi"></i> Internet required for map</p>
+    </div>
+    
+    <div class="location-container">
+        <!-- Map Section -->
+        <div class="map-section">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14416.75210164425!2d81.87345899999995!3d25.398516000000008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1734794284982!5m2!1sen!2sin" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        
+        <!-- Contact Info Grid -->
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Our Address</h3>
+                <p>95/5, 1st Floor building<br>Naini, Prayagraj<br>Uttar Pradesh 211008</p>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Call Us</h3>
+                <p>+91 9506620945<br><br>Monday to Saturday<br>10:00 AM - 8:00 PM</p>
+            </div>
+            
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email Us</h3>
+                <p>foodfactory@gamil.com<br><br>We'll respond within 24 hours</p>
+            </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="form-section">
+            <h2>Send Us a Message</h2>
+            <p>Have a question? We'd love to hear from you!</p>
+            
+            <form class="contact-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-comment"></i> Your Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us more..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>FoodFactory</strong> - 100% Pure Vegetarian</p>
+        <p>© Copyright 2025 FoodFactory. All Rights Reserved.</p>
+    </div>
+
+    <script th:src="@{/JavaScript/home.js}"></script>
+</body>
+</html>
